@@ -34,7 +34,11 @@
         <WarningLevel>4</WarningLevel>
     </PropertyGroup>
     <PropertyGroup>
-      <PostBuildEvent>xcopy "E:\dev_github\QuickChart\QuickChart\bin\Debug\QuickChart.dll" "C:\Program Files (x86)\Steam\steamapps\common\A Dance of Fire and Ice\Mods\QuickChart\" /Y /I</PostBuildEvent>
+      <PostBuildEvent>xcopy "E:\dev_github\QuickChart\QuickChart\bin\Debug\QuickChart.dll" "C:\Program Files (x86)\Steam\steamapps\common\A Dance of Fire and Ice\Mods\QuickChart\" /Y /I
+copy /Y "E:\dev_github\QuickChart\QuickChart\translations.json" "C:\Program Files (x86)\Steam\steamapps\common\A Dance of Fire and Ice\Mods\QuickChart\translations.json"
+
+
+</PostBuildEvent>
     </PropertyGroup>
     <ItemGroup>
         <Reference Include="0Harmony">

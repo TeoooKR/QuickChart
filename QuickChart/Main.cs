@@ -502,7 +502,7 @@ namespace QuickChart {
             double tileBeats = GetFloorRelativeAngle(floorID) / 180;
             double totalBeats = tileBeats + duration;
 
-            Logger.Log($"[Pause] floorID={floorID}, angle={ADOBase.editor.levelData.angleData[floorID]}, relativeAngle={GetFloorRelativeAngle(floorID)}, tileBeats={tileBeats}, pauseDuration={duration}, totalBeats={totalBeats}, >=4:{totalBeats >= 4}");
+            // Logger.Log($"[Pause] floorID={floorID}, angle={ADOBase.editor.levelData.angleData[floorID]}, relativeAngle={GetFloorRelativeAngle(floorID)}, tileBeats={tileBeats}, pauseDuration={duration}, totalBeats={totalBeats}, >=4:{totalBeats >= 4}");
 
             if (_autoSetCountdownTicks) {
                 data["countdownTicks"] = totalBeats >= 4 ? 4 : 0;
@@ -944,68 +944,7 @@ namespace QuickChart {
 
                     editor.ApplyEventsToFloors();
                 }
-
-                if (_maintainTimingWithSpeed && allChangedTiles.Count > 0) {
-                    float delta = replace - find;
-                    Dictionary<int, double> speedMultipliers = new Dictionary<int, double>();
-
-                    var sortedChanged = new List<int>(allChangedTiles);
-                    sortedChanged.Sort();
-
-                    foreach (int i in sortedChanged) {
-                        if (i + 1 >= editor.floors.Count) continue;
-                        if (editor.GetFloorEvents(i + 1, LevelEventType.Twirl).Count == 0) continue;
-
-                        double a2New = GetFloorRelativeAngle(i + 1);
-                        
-                        float s1 = editor.floors[i].speed;
-                        float s2 = editor.floors[i + 1].speed;
-
-                        double a2Target = a2New - delta * (1.0 + (double)s2 / s1);
-
-                        if (a2Target <= 0 || a2New <= 0) continue;
-
-                        double M = a2New / a2Target;
-
-                        if (!speedMultipliers.ContainsKey(i + 1)) speedMultipliers[i + 1] = 1.0;
-                        speedMultipliers[i + 1] *= M;
-
-                        if (i + 2 < editor.floors.Count) {
-                            var nextSpeedEvents = editor.GetFloorEvents(i + 2, LevelEventType.SetSpeed);
-                            bool hasAbsoluteBpm = false;
-                            if (nextSpeedEvents.Count > 0) {
-                                var currentType = nextSpeedEvents[0].GetData()["speedType"];
-                                if (currentType.ToString() == "Bpm" || currentType.ToString() == "0") {
-                                    hasAbsoluteBpm = true;
-                                }
-                            }
-                            
-                            if (!hasAbsoluteBpm) {
-                                if (!speedMultipliers.ContainsKey(i + 2)) speedMultipliers[i + 2] = 1.0;
-                                speedMultipliers[i + 2] *= (1.0 / M);
-                            }
-                        }
-                    }
-
-                    var sortedKeys = new List<int>(speedMultipliers.Keys);
-                    sortedKeys.Sort();
-
-                    foreach (int floorID in sortedKeys) {
-                        double multiplier = speedMultipliers[floorID];
-                        if (Math.Abs(multiplier - 1.0) < 0.0000001) continue;
-                        ApplySpeedMultiplier(editor, floorID, multiplier);
-
-                        if (editor.GetFloorEvents(floorID, LevelEventType.Twirl).Count == 0) {
-                            SetHideTileIcon(editor, floorID, true);
-                            if (floorID + 1 < editor.floors.Count) {
-                                SetHideTileIcon(editor, floorID + 1, false);
-                            }
-                        }
-                    }
-
-                    editor.ApplyEventsToFloors();
-                }
-
+                
                 if (allChangedTiles.Count > 0) {
                     var sortedTiles = new List<int>(allChangedTiles);
                     sortedTiles.Sort();
