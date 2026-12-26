@@ -66,6 +66,7 @@ legacyPause를 켜면 굳이 바꿀 필요가 없지만, 가끔 게임이 legacy
 [TulltakMod](https://github.com/wjdgustn/TulttakMod), [ADOFAI Tweaks](https://github.com/PizzaLovers007/AdofaiTweaks), [SmartEditor](https://github.com/Jongye0l/SmartEditor)등 코드를 참고하였습니다
 
 [AI 소폭 사용] AI 출력물이 전체의 50% 미만
+
 코드 대부분 제가 작성하였습니다
 
 ## 문의
