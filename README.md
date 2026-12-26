@@ -61,7 +61,11 @@ legacyPause를 켜면 굳이 바꿀 필요가 없지만, 가끔 게임이 legacy
 
 ## 도움
 
-[Jongyeol](https://github.com/Jongye0l)님이 버그 수정 및 성능 최적화로 도움 주셨습니다. 감사합니다!
+[Jongyeol](https://github.com/Jongye0l)님이 버그 수정 및 성능 최적화로 도움 주셨습니다.
+
+file_name님이 중국어 번역 해주셨습니다.
+
+감사합니다!
 
 [TulltakMod](https://github.com/wjdgustn/TulttakMod), [ADOFAI Tweaks](https://github.com/PizzaLovers007/AdofaiTweaks), [SmartEditor](https://github.com/Jongye0l/SmartEditor)등 코드를 참고하였습니다
 
